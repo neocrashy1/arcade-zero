@@ -724,6 +724,34 @@ kbd {
   background: var(--cyan);
 }
 
+.pixel-art .pixel-card-bricks {
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  width: 40%;
+  height: 24%;
+  opacity: 0.78;
+  background:
+    linear-gradient(var(--pink), var(--pink)) 0 0 / 28% 22%,
+    linear-gradient(#b384ff, #b384ff) 36% 0 / 28% 22%,
+    linear-gradient(var(--cyan), var(--cyan)) 72% 0 / 28% 22%,
+    linear-gradient(#b384ff, #b384ff) 0 39% / 28% 22%,
+    linear-gradient(var(--cyan), var(--cyan)) 36% 39% / 28% 22%,
+    linear-gradient(var(--pink), var(--pink)) 72% 39% / 28% 22%;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 0 7px rgba(102, 246, 255, 0.5));
+  transform: translateX(-50%);
+}
+
+.orbit-hazard {
+  position: absolute;
+  top: 26%;
+  right: 32%;
+  color: var(--pink);
+  font-size: 0.75rem;
+  text-shadow: 0 0 10px var(--pink);
+}
+
 .card-info {
   min-height: 128px;
   align-items: flex-start;
@@ -923,6 +951,26 @@ kbd {
 .game-hint > span {
   margin: 0 8px;
   color: var(--cyan);
+}
+
+.game-frame canvas {
+  touch-action: none;
+}
+
+.controls [data-pixel-move],
+.controls [data-orbit-lane] {
+  grid-row: 1;
+}
+
+.pixel-key-grid {
+  grid-template-columns: auto auto;
+}
+
+.pixel-key-grid kbd {
+  width: auto;
+  min-width: 56px;
+  padding: 0 5px;
+  font-size: 0.58rem;
 }
 
 .primary-button:focus-visible,

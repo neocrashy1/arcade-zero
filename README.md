@@ -1,6 +1,6 @@
 # Arcade Zero
 
-Uma central responsiva de minijogos criada para testar uma IDE e um agente com Ollama. O Protótipo 001, Neon Drift, é jogável; os próximos jogos aparecem como novidades futuras.
+Uma central responsiva de minijogos criada para testar uma IDE e um agente com Ollama. Os três protótipos são jogáveis: Neon Drift, Pixel Break e Orbit Runner.
 
 ## Executar localmente
 
@@ -15,28 +15,30 @@ Acesse `http://localhost:8080/`.
 
 ## Publicar no GitHub Pages
 
-O workflow em `.github/workflows/deploy-pages.yml` publica os arquivos estáticos automaticamente quando há um push para a branch `main`.
+Este projeto já está publicado em [neocrashy1/arcade-zero](https://github.com/neocrashy1/arcade-zero). O workflow em `.github/workflows/deploy-pages.yml` publica os arquivos estáticos automaticamente após cada push para `main`.
 
-1. Crie um repositório no GitHub. Para publicar gratuitamente, deixe-o público.
-2. No PowerShell, na pasta deste projeto, inicialize o Git e envie os arquivos:
+Para publicar alterações deste clone, use o PowerShell na pasta do projeto:
 
-   ```powershell
-   git init -b main
-   git add .
-   git commit -m "Preparar Arcade Zero"
-   git remote add origin https://github.com/SEU_USUARIO/NOME_DO_REPOSITORIO.git
-   git push -u origin main
-   ```
+```powershell
+git add .
+git commit -m "Atualizar jogos do Arcade Zero"
+git push origin main
+```
 
-   Substitua `SEU_USUARIO` e `NOME_DO_REPOSITORIO` pelos valores do seu repositório.
-3. No GitHub, abra **Settings → Pages** e selecione **GitHub Actions** como fonte de publicação.
-4. Acompanhe a execução em **Actions**. Quando terminar, o endereço do site aparecerá na seção **Pages** e no ambiente do workflow.
+Novos pushes para `main` atualizam o site automaticamente. O conteúdo do repositório e do site é público; não envie dados pessoais ou segredos.
 
-Novos pushes para `main` atualizam o site automaticamente. O conteúdo do repositório e do site será público; não envie dados pessoais ou segredos.
+## Jogos e controles
 
-## Neon Drift
+### Neon Drift
 
-- Mova a nave com `W`, `A`, `S`, `D` ou as setas.
-- Pause ou continue com `Esc` ou pelo botão na tela.
-- No celular, use os controles direcionais na tela.
-- O recorde fica salvo no navegador.
+Desvie dos drones e sobreviva o máximo possível. Mova a nave com `W`, `A`, `S`, `D` ou as setas. No celular, use o direcional na tela.
+
+### Pixel Break
+
+Rebata a bola com a plataforma e destrua os blocos para vencer. Mova a plataforma com `A`/`D`, as setas ou os controles na tela; também é possível acompanhar o movimento com o mouse ou toque no tabuleiro.
+
+### Orbit Runner
+
+Sua nave percorre uma órbita automaticamente. Troque entre a faixa interna e a externa com `W`/`S`, as setas ou os botões na tela para evitar os obstáculos e coletar bônus.
+
+Nos três jogos, pause com `Esc` ou pelo botão na tela. Os recordes ficam salvos no navegador.

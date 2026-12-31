@@ -11,6 +11,8 @@ const restartButton = document.getElementById("restartButton");
 const pauseButton = document.getElementById("pauseButton");
 const catalogView = document.getElementById("catalogView");
 const gameView = document.getElementById("gameView");
+const pixelView = document.getElementById("pixelView");
+const orbitView = document.getElementById("orbitView");
 
 const size = canvas.width;
 const gridSize = 24;
@@ -343,11 +345,17 @@ restartButton.addEventListener("click", startGame);
 pauseButton.addEventListener("click", togglePause);
 
 function updateView() {
-  const isGameView = window.location.hash === "#neon-drift";
-  catalogView.classList.toggle("view-hidden", isGameView);
-  gameView.classList.toggle("view-hidden", !isGameView);
+  const route = window.location.hash;
+  const isNeonView = route === "#neon-drift";
+  const isPixelView = route === "#pixel-break";
+  const isOrbitView = route === "#orbit-runner";
+  const hasGameView = isNeonView || isPixelView || isOrbitView;
+  catalogView.classList.toggle("view-hidden", hasGameView);
+  gameView.classList.toggle("view-hidden", !isNeonView);
+  pixelView.classList.toggle("view-hidden", !isPixelView);
+  orbitView.classList.toggle("view-hidden", !isOrbitView);
 
-  if (!isGameView) {
+  if (!isNeonView) {
     running = false;
     paused = false;
     keys.clear();

@@ -30,7 +30,7 @@
               <span>JOGAR PROTÓTIPO 001</span>
               <span class="button-arrow" aria-hidden="true">↗</span>
             </a>
-            <div class="hero-meta"><span>01 JOGO DISPONÍVEL</span><span class="meta-divider"></span><span>GRÁTIS. SEM DOWNLOAD.</span></div>
+            <div class="hero-meta"><span>03 JOGOS DISPONÍVEIS</span><span class="meta-divider"></span><span>GRÁTIS. SEM DOWNLOAD.</span></div>
           </div>
           <div class="hero-art" aria-hidden="true">
             <div class="art-orbit orbit-one"></div>
@@ -51,7 +51,7 @@
               <p class="eyebrow"><span class="eyebrow-line"></span> SELEÇÃO DE JOGOS</p>
               <h2 id="libraryTitle">Escolha seu <span>desafio.</span></h2>
             </div>
-            <p class="library-count">COLECAO <strong>01</strong> / 03</p>
+            <p class="library-count">COLEÇÃO <strong>03</strong> / 03</p>
           </div>
 
           <div class="game-cards">
@@ -75,36 +75,38 @@
               </div>
             </article>
 
-            <article class="game-card coming-card" aria-label="Pixel Break, em breve">
-              <div class="card-art pixel-art">
+            <article class="game-card featured-card">
+              <a class="card-art pixel-art" href="#pixel-break" aria-label="Jogar Pixel Break, Protótipo 002">
                 <span class="card-number">PROTÓTIPO 002</span>
                 <span class="pixel-ball"></span><span class="pixel-paddle"></span>
-                <span class="coming-label">EM<br />BREVE</span>
-              </div>
+                <span class="pixel-card-bricks" aria-hidden="true"></span>
+                <span class="card-play" aria-hidden="true">↗</span>
+              </a>
               <div class="card-info">
                 <div>
                   <p class="card-category">ARCADE <span>·</span> PRECISÃO</p>
                   <h3>Pixel Break</h3>
                   <p class="card-description">Rebata, quebre tudo e mantenha a bola no ar.</p>
                 </div>
-                <span class="locked-label">EM BREVE</span>
+                <a class="text-link" href="#pixel-break">JOGAR <span aria-hidden="true">→</span></a>
               </div>
             </article>
 
-            <article class="game-card coming-card" aria-label="Orbit Runner, em breve">
-              <div class="card-art orbit-art">
+            <article class="game-card featured-card">
+              <a class="card-art orbit-art" href="#orbit-runner" aria-label="Jogar Orbit Runner, Protótipo 003">
                 <span class="card-number">PROTÓTIPO 003</span>
                 <span class="orbit-planet"></span><span class="orbit-ring"></span>
                 <span class="orbit-runner">✦</span>
-                <span class="coming-label">EM<br />BREVE</span>
-              </div>
+                <span class="orbit-hazard" aria-hidden="true">◆</span>
+                <span class="card-play" aria-hidden="true">↗</span>
+              </a>
               <div class="card-info">
                 <div>
-                  <p class="card-category">AÇÃO <span>·</span> REFLEXO</p>
+                  <p class="card-category">ARCADE <span>·</span> REFLEXO</p>
                   <h3>Orbit Runner</h3>
-                  <p class="card-description">Corra pela orbita. O espaco nao espera.</p>
+                  <p class="card-description">Corra pela órbita e troque de faixa para escapar.</p>
                 </div>
-                <span class="locked-label">EM BREVE</span>
+                <a class="text-link" href="#orbit-runner">JOGAR <span aria-hidden="true">→</span></a>
               </div>
             </article>
           </div>
@@ -165,7 +167,113 @@
         </section>
         <p class="game-hint">MOVER <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> OU SETAS <span>·</span> PAUSAR <kbd>ESC</kbd></p>
       </section>
+
+      <section id="pixelView" class="game-view view-hidden" aria-label="Pixel Break">
+        <header class="topbar game-topbar">
+          <div class="game-brand">
+            <a class="back-button" href="#" aria-label="Voltar para a central">← CENTRAL</a>
+            <div>
+              <p class="eyebrow">PROTÓTIPO 002</p>
+              <h1>PIXEL <span>BREAK</span></h1>
+            </div>
+          </div>
+          <button id="pixelPauseButton" class="icon-button" type="button">PAUSAR</button>
+        </header>
+        <section class="game-layout">
+          <aside class="panel stats">
+            <div><p>PONTOS</p><strong id="pixelScore">00000</strong></div>
+            <div><p>RECORDE</p><strong id="pixelHighScore">00000</strong></div>
+            <div><p>VIDAS</p><strong id="pixelLives" aria-label="3 vidas">◆◆◆</strong></div>
+          </aside>
+          <div class="game-frame">
+            <canvas id="pixelCanvas" width="720" height="720" aria-label="Área do jogo Pixel Break"></canvas>
+            <div id="pixelStartScreen" class="screen">
+              <p class="screen-kicker">ARCADE ZERO · PROTÓTIPO 002</p>
+              <h2>PIXEL BREAK</h2>
+              <p>Controle a plataforma, rebata a bola e destrua todos os blocos.</p>
+              <button id="pixelStartButton" type="button">INICIAR JOGO</button>
+            </div>
+            <div id="pixelPauseScreen" class="screen hidden">
+              <p class="screen-kicker">JOGO PAUSADO</p>
+              <h2>PAUSA</h2>
+              <p>Respire. Os blocos continuam esperando.</p>
+              <button id="pixelResumeButton" type="button">CONTINUAR</button>
+            </div>
+            <div id="pixelEndScreen" class="screen hidden">
+              <p id="pixelEndKicker" class="screen-kicker">FIM DE JOGO</p>
+              <h2 id="pixelEndTitle">GAME OVER</h2>
+              <p id="pixelFinalScore">Pontuação: 0</p>
+              <button id="pixelRestartButton" type="button">JOGAR DE NOVO</button>
+            </div>
+          </div>
+          <aside class="panel controls">
+            <p>CONTROLE</p>
+            <div class="key-grid pixel-key-grid" aria-hidden="true"><kbd>A / ←</kbd><kbd>D / →</kbd></div>
+            <div class="divider"></div>
+            <p>OU USE</p>
+            <div class="touch-pad">
+              <button data-pixel-move="left" type="button" aria-label="Mover plataforma para esquerda">←</button>
+              <button data-pixel-move="right" type="button" aria-label="Mover plataforma para direita">→</button>
+            </div>
+          </aside>
+        </section>
+        <p class="game-hint">MOVER <kbd>A</kbd><kbd>D</kbd> OU SETAS <span>·</span> PAUSAR <kbd>ESC</kbd></p>
+      </section>
+
+      <section id="orbitView" class="game-view view-hidden" aria-label="Orbit Runner">
+        <header class="topbar game-topbar">
+          <div class="game-brand">
+            <a class="back-button" href="#" aria-label="Voltar para a central">← CENTRAL</a>
+            <div>
+              <p class="eyebrow">PROTÓTIPO 003</p>
+              <h1>ORBIT <span>RUNNER</span></h1>
+            </div>
+          </div>
+          <button id="orbitPauseButton" class="icon-button" type="button">PAUSAR</button>
+        </header>
+        <section class="game-layout">
+          <aside class="panel stats">
+            <div><p>PONTOS</p><strong id="orbitScore">00000</strong></div>
+            <div><p>RECORDE</p><strong id="orbitHighScore">00000</strong></div>
+            <div><p>VIDAS</p><strong id="orbitLives" aria-label="3 vidas">◆◆◆</strong></div>
+          </aside>
+          <div class="game-frame">
+            <canvas id="orbitCanvas" width="720" height="720" aria-label="Área do jogo Orbit Runner"></canvas>
+            <div id="orbitStartScreen" class="screen">
+              <p class="screen-kicker">ARCADE ZERO · PROTÓTIPO 003</p>
+              <h2>ORBIT RUNNER</h2>
+              <p>Corra pela órbita. Troque de faixa para evitar os obstáculos.</p>
+              <button id="orbitStartButton" type="button">INICIAR JOGO</button>
+            </div>
+            <div id="orbitPauseScreen" class="screen hidden">
+              <p class="screen-kicker">JOGO PAUSADO</p>
+              <h2>PAUSA</h2>
+              <p>Sua órbita está segura por enquanto.</p>
+              <button id="orbitResumeButton" type="button">CONTINUAR</button>
+            </div>
+            <div id="orbitEndScreen" class="screen hidden">
+              <p class="screen-kicker">SISTEMA ENCERRADO</p>
+              <h2>FIM DE JOGO</h2>
+              <p id="orbitFinalScore">Pontuação: 0</p>
+              <button id="orbitRestartButton" type="button">JOGAR DE NOVO</button>
+            </div>
+          </div>
+          <aside class="panel controls">
+            <p>FAIXA</p>
+            <div class="key-grid" aria-hidden="true"><span></span><kbd>W</kbd><span></span><kbd></kbd><kbd>S</kbd><kbd></kbd></div>
+            <div class="divider"></div>
+            <p>OU USE</p>
+            <div class="touch-pad">
+              <button data-orbit-lane="inner" type="button" aria-label="Mudar para órbita interna">↑</button>
+              <button data-orbit-lane="outer" type="button" aria-label="Mudar para órbita externa">↓</button>
+            </div>
+          </aside>
+        </section>
+        <p class="game-hint">TROCAR ÓRBITA <kbd>W</kbd><kbd>S</kbd> OU SETAS <span>·</span> PAUSAR <kbd>ESC</kbd></p>
+      </section>
     </main>
     <script src="game.js"></script>
+    <script src="pixel-break.js"></script>
+    <script src="orbit-runner.js"></script>
   </body>
 </html>
